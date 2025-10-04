@@ -40,14 +40,19 @@ app.get('/submit', (req, res) => {
 // Route to handle form submissions
 app.post('/submit-article', async (req, res) => {
   try {
+    // NEW: Normalize the topic to be lowercase and trimmed of whitespace
+    const normalizedTopic = req.body.topic.trim().toLowerCase();
+
     const newArticle = new Article({
-      topic: req.body.topic,
+      topic: normalizedTopic, // Use the clean, normalized topic
       link: req.body.link,
       stance: req.body.stance
     });
+    
     await newArticle.save();
     res.redirect('/'); // Redirect to the homepage after submission
   } catch (error) {
+    console.error('Error saving article:', error);
     res.status(500).send('Error saving article.');
   }
 });
