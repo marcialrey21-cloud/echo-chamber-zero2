@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<h1>Browse Topics</h1>
+<div id="topics-container">
+    <% if (topics.length > 0) { %>
+        <div class="topics-grid">
+            <% topics.forEach(topic => { %>
+                <a class="topic-card" href="/topic/<%= encodeURIComponent(topic) %>">
+                    <%= topic %>
+                </a>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <p>No topics found. Submit an article to start a new topic!</p>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
