@@ -159,3 +159,37 @@ button:hover {
 main {
     padding-top: 100px;
 }
+
+/* --- Viewpoint Pairing Styles --- */
+.viewpoint-pair {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+}
+
+.viewpoint-pair:last-of-type {
+    border-bottom: none;
+}
+
+.neutral-section {
+    margin-top: 3rem;
+    border-top: 2px solid #ccc;
+    padding-top: 2rem;
+}
+
+.neutral-card {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+}
+
+/* --- Footer Style --- */
+.page-footer {
+    background-color: #343a40;
+    color: white;
+    padding: 20px;
+    margin-top: auto; /* Pushes the footer to the bottom */
+    text-align: center;
+}

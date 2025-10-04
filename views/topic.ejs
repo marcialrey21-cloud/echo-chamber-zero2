@@ -14,42 +14,56 @@
         <h1>Topic: <%= topicName %></h1>
         <a href="/topics.html" style="display: block; text-align: center; margin-bottom: 2rem;">Back to All Topics</a>
 
-        <div class="articles-list">
-            <% 
-                const proArticles = articles.filter(article => article.stance === 'Pro');
-                const conArticles = articles.filter(article => article.stance === 'Con');
-            %>
+    <div class="articles-list">
+        <% 
+            const proArticles = articles.filter(article => article.stance === 'Pro');
+            const conArticles = articles.filter(article => article.stance === 'Con');
+            const neutralArticles = articles.filter(article => article.stance === 'Neutral');
 
-            <div class="stance-column">
-                <h2>Pro</h2>
-                <% if (proArticles.length > 0) { %>
-                    <% proArticles.forEach(article => { %>
-                        <div class="article-card">
-                            <h3><%= article.topic %></h3>
-                            <p><strong>Stance:</strong> <%= article.stance %></p>
-                            <a href="<%= article.link %>" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    <% }) %>
-                <% } else { %>
-                    <p>No 'Pro' articles submitted yet for this topic.</p>
-                <% } %>
-        </div>
+            // Find the length of the longest list to make sure we show all pairs
+            const maxPairs = Math.max(proArticles.length, conArticles.length);
+        %>
 
-        <div class="stance-column">
-            <h2>Con</h2>
-            <% if (conArticles.length > 0) { %>
-                <% conArticles.forEach(article => { %>
-                    <div class="article-card">
-                        <h3><%= article.topic %></h3>
-                        <p><strong>Stance:</strong> <%= article.stance %></p>
-                        <a href="<%= article.link %>" target="_blank" rel="noopener noreferrer">Read Article</a>
+        <% if (maxPairs === 0) { %>
+            <p style="text-align: center;">No 'Pro' or 'Con' articles have been submitted yet for this topic.</p>
+        <% } else { %>
+            <% for (let i = 0; i < maxPairs; i++) { %>
+                <div class="viewpoint-pair">
+                    <div class="stance-column">
+                        <h3>Pro</h3>
+                        <% if (proArticles[i]) { %>
+                            <div class="article-card">
+                                <a href="<%= proArticles[i].link %>" target="_blank" rel="noopener noreferrer">Read Article <%= i + 1 %></a>
+                            </div>
+                        <% } else { %>
+                            <p>No corresponding 'Pro' article.</p>
+                        <% } %>
+                    </div>
+                    <div class="stance-column">
+                        <h3>Con</h3>
+                        <% if (conArticles[i]) { %>
+                            <div class="article-card">
+                                <a href="<%= conArticles[i].link %>" target="_blank" rel="noopener noreferrer">Read Article <%= i + 1 %></a>
+                            </div>
+                        <% } else { %>
+                            <p>No corresponding 'Con' article.</p>
+                        <% } %>
+                    </div>
+                </div>
+            <% } %>
+        <% } %>
+
+        <% if (neutralArticles.length > 0) { %>
+            <div class="neutral-section">
+                <h2>Neutral / Informational Articles</h2>
+                <% neutralArticles.forEach(article => { %>
+                    <div class="article-card neutral-card">
+                         <a href="<%= article.link %>" target="_blank" rel="noopener noreferrer">Read: <%= article.topic %></a>
                     </div>
                 <% }) %>
-            <% } else { %>
-                <p>No 'Con' articles submitted yet for this topic.</p>
-            <% } %>
-        </div>
-    </div>
+            </div>
+        <% } %>
+    </div>   
 
     <%- include('partials/footer') %>
 
